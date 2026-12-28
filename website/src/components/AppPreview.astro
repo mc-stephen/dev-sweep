@@ -1,0 +1,64 @@
+---
+import Icon from './Icon.astro';
+
+const artifacts = ['node_modules', 'target', 'build', '.dart_tool', 'vendor', 'dist'];
+---
+
+<div class="app-window" role="img" aria-label="Preview of the sweep_box desktop app home screen: a folder picker, artifact chips, and a large circular Scan button surrounded by tool icons.">
+  <div class="app-titlebar" aria-hidden="true">
+    <div class="app-title-left">
+      <span class="app-mark"><Icon name="spark" size={12} /></span>
+      <span class="app-name">sweep_box</span>
+      <span class="app-version">v0.1.0</span>
+    </div>
+    <div class="app-title-right">
+      <span class="app-title-btn"><Icon name="sun" size={13} /></span>
+      <span class="app-title-btn"><Icon name="sliders" size={13} /></span>
+    </div>
+  </div>
+
+  <div class="app-body" aria-hidden="true">
+    <div class="app-copy">
+      <p class="app-kicker">OPEN-SOURCE ARTIFACT CLEANER</p>
+      <h2>Reclaim gigabytes of build artifacts.</h2>
+      <p class="app-desc">
+        Scans local repositories for heavy dependency trees and build outputs, using native CLI
+        cleaners or direct removal when SDKs are absent.
+      </p>
+
+      <div class="app-folder">
+        <Icon name="folder" size={13} class="app-folder-icon" />
+        <span class="app-folder-path">~/Developer</span>
+        <span class="app-folder-change">Change</span>
+      </div>
+
+      <div class="app-artifacts">
+        <p class="app-artifacts-label"><Icon name="scan" size={11} /> SCANS FOR</p>
+        <div class="app-chips">
+          {artifacts.map((artifact) => <span class="app-chip">{artifact}</span>)}
+        </div>
+        <p class="app-artifacts-note">Every project type is included automatically.</p>
+      </div>
+    </div>
+
+    <div class="app-orb-col">
+      <div class="app-orb-stage">
+        <span class="app-ring app-ring-outer"></span>
+        <span class="app-ring app-ring-dash"></span>
+
+        <span class="app-orbit app-orbit-1"><Icon name="folder-code" size={14} /></span>
+        <span class="app-orbit app-orbit-2"><Icon name="file-code" size={14} /></span>
+        <span class="app-orbit app-orbit-3"><Icon name="braces" size={14} /></span>
+        <span class="app-orbit app-orbit-4"><Icon name="package" size={14} /></span>
+        <span class="app-orbit app-orbit-5"><Icon name="archive" size={14} /></span>
+        <span class="app-orbit app-orbit-6"><Icon name="terminal" size={14} /></span>
+
+        <span class="app-orb-core">
+          <Icon name="scan" size={23} />
+          <span>Scan</span>
+        </span>
+      </div>
+      <p class="app-orb-caption">Non-destructive</p>
+    </div>
+  </div>
+</div>

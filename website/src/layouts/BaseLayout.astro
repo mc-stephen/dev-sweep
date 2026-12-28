@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SITE } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${SITE.name} — ${SITE.tagline}`,
+  description = SITE.description,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B0D10" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (() => {
+        try {
+          if (localStorage.getItem('dev-sweep-theme') === 'light') {
+            document.documentElement.dataset.theme = 'light';
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      const root = document.documentElement;
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      const buttons = document.querySelectorAll('[data-theme-toggle]');
+
+      const sync = () => {
+        const light = root.dataset.theme === 'light';
+        buttons.forEach((button) => {
+          const label = light ? 'Switch to dark theme' : 'Switch to light theme';
+          button.setAttribute('aria-label', label);
+          button.setAttribute('title', label);
+        });
+        if (themeMeta) {
+          themeMeta.setAttribute('content', light ? '#F8FAFC' : '#0B0D10');
+        }
+      };
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem('dev-sweep-theme', next);
+          } catch {}
+          sync();
+        });
+      });
+
+      sync();
+    </script>
+  </body>
+</html>

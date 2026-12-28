@@ -1,0 +1,95 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, github } from '../site';
+---
+
+<ContentLayout
+  title="Privacy Policy"
+  eyebrow="Legal"
+  lead={`How the ${SITE.name} website and ${SITE.project} desktop app handle your information. Short version: no accounts, no analytics, no telemetry.`}
+  updated
+>
+  <div class="callout">
+    <Icon name="lock" size={17} />
+    <div>
+      <strong>The short version:</strong> this site has no accounts, analytics, ads, or tracking. The
+      desktop app works locally and sends nothing to us. The only thing stored in your browser is
+      your light or dark theme choice.
+    </div>
+  </div>
+
+  <section>
+    <h2>1. This website</h2>
+    <p>
+      This is a static website. It does not use cookies, analytics, advertising pixels, or
+      third-party scripts, and it does not build a profile of you.
+    </p>
+    <p>
+      Like most websites, the hosting provider may process standard server logs such as your IP
+      address, browser user agent, requested URL, and timestamp to deliver the site and keep it
+      secure. Those logs are controlled by the hosting provider and are not used by {SITE.name} to
+      identify or track visitors.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Local storage in your browser</h2>
+    <p>
+      The site saves one preference in your browser's <code>localStorage</code> under the key{' '}
+      <code>dev-sweep-theme</code>. It stores either <code>dark</code> or <code>light</code> so the
+      site remembers your theme choice on your next visit.
+    </p>
+    <p>
+      That value stays on your device and is never sent to us. You can clear it at any time through
+      your browser's site data settings.
+    </p>
+  </section>
+
+  <section>
+    <h2>3. The desktop app</h2>
+    <p>
+      {SITE.project} {SITE.version} is a local desktop preview. It does not include telemetry,
+      crash reporting, or automatic update checks, and it does not transmit project data anywhere.
+    </p>
+    <p>The app saves its preferences in a local JSON file at:</p>
+    <ul>
+      <li>
+        <code>sweep_box/settings.json</code> inside your platform's standard configuration directory
+        (on macOS, <code>~/Library/Application Support/sweep_box/settings.json</code>)
+      </li>
+    </ul>
+    <p>
+      That file holds your theme, accent color, scan folder preference, last selected folder, and
+      engine toggles. In the current preview, project and scan data are simulated. If a future
+      version stores scan history or project metadata locally, it will remain on your machine unless
+      a future feature clearly states otherwise.
+    </p>
+  </section>
+
+  <section>
+    <h2>4. GitHub</h2>
+    <p>
+      Links to source code, issues, and the report page go to GitHub. When you visit GitHub, GitHub
+      processes your information under its own privacy statement. Anything you post in a public
+      issue is visible to everyone, so please don't include secrets, API keys, or private file paths.
+    </p>
+  </section>
+
+  <section>
+    <h2>5. Changes to this policy</h2>
+    <p>
+      If a future version of the site or app adds a network feature, this policy will be updated
+      before that feature ships, and the “last updated” date above will change.
+    </p>
+  </section>
+
+  <section>
+    <h2>6. Contact</h2>
+    <p>
+      Privacy questions or concerns? Reach out through the{' '}
+      <a href="/report/">report page</a> or open an issue in the project's{' '}
+      <a href={github.issues} target="_blank" rel="noreferrer">GitHub Issues</a>.
+    </p>
+  </section>
+</ContentLayout>

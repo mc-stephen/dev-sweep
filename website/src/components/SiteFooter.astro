@@ -1,0 +1,112 @@
+---
+import Icon from './Icon.astro';
+import { SITE, github } from '../site';
+
+const [wordmarkStart, ...wordmarkRest] = SITE.name.split('_');
+const wordmarkEnd = wordmarkRest.join('_');
+---
+
+<footer id="open-source" class="site-footer">
+  <div class="container">
+    <div class="footer-cta">
+      <div class="footer-cta-copy">
+        <p class="eyebrow">Open source · {SITE.license}</p>
+        <h2>Built in the open,<br /><span class="accent-ink">under {SITE.license}.</span></h2>
+        <p>
+          {SITE.name} is a small open-source effort. Read the code, suggest a better way, or help
+          shape what {SITE.project} becomes next. Bug reports and ideas are welcome on GitHub.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={github.repo} target="_blank" rel="noreferrer">
+            <Icon name="github" size={16} />
+            View on GitHub
+          </a>
+          <a class="btn btn-secondary" href="/report/">
+            Report an issue
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </div>
+      </div>
+
+      <aside class="footer-license-card" aria-label={`${SITE.license} license`}>
+        <div class="license-card-top">
+          <span class="mono-label">LICENSE</span>
+          <span class="license-pill">
+            <span class="dot"></span>
+            {SITE.license}
+          </span>
+        </div>
+
+        <div class="license-card-main">
+          <p class="license-mark">{SITE.license}</p>
+          <span class="license-shield"><Icon name="shield" size={20} /></span>
+        </div>
+
+        <p class="license-copy">
+          Use it. Change it. Ship it.<br />
+          Keep the copyright and license notice.
+        </p>
+
+        <div class="license-tree" aria-hidden="true">
+          <span>dev_sweep/</span>
+          <span>├─ gpui/ <em>sweep_box desktop app</em></span>
+          <span>└─ website/ <em>this site</em></span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="footer-rule"></div>
+
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+          <span class="brand-name">{SITE.name}</span>
+        </a>
+        <p>Small tools for clean developer workspaces. First up: {SITE.project}.</p>
+        <span class="footer-status">
+          <span class="pulse-dot"></span>
+          {SITE.version} desktop preview
+        </span>
+      </div>
+
+      <nav class="footer-col" aria-label="Project">
+        <p class="footer-heading">Project</p>
+        <a href="/#sweep-box">Features</a>
+        <a href="/#status">Status</a>
+        <a href="/#open-source">Open source</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="More">
+        <p class="footer-heading">More</p>
+        <a href="/report/">Report an issue</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href={github.repo} target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {SITE.year} {SITE.name}</span>
+      <span>
+        Open source under{' '}
+        <a href={github.license} target="_blank" rel="noreferrer">{SITE.license}</a>
+      </span>
+      <span>Built with Rust, GPUI &amp; Astro</span>
+    </div>
+  </div>
+
+  <div class="footer-wordmark" aria-hidden="true">
+    {
+      wordmarkEnd ? (
+        <>
+          <span>{wordmarkStart}</span>
+          <span class="wordmark-underscore">_</span>
+          <span>{wordmarkEnd}</span>
+        </>
+      ) : (
+        SITE.name
+      )
+    }
+  </div>
+</footer>

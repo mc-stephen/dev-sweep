@@ -1,0 +1,96 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, github } from '../site';
+---
+
+<ContentLayout
+  title="Terms of Use"
+  eyebrow="Legal"
+  lead={`Plain-language terms for using the ${SITE.name} website and the ${SITE.project} desktop app preview.`}
+  updated
+>
+  <div class="callout">
+    <Icon name="shield" size={17} />
+    <div>
+      <strong>The short version:</strong> {SITE.project} is open source under {SITE.license} and shared
+      as an early preview. You can use, modify, and share it under that license. The preview comes
+      as-is, without warranties.
+    </div>
+  </div>
+
+  <section>
+    <h2>1. Open-source license</h2>
+    <p>
+      The {SITE.project} desktop app and this website's source code are released under the{' '}
+      <a href={github.license} target="_blank" rel="noreferrer">{SITE.license} License</a>. That
+      license lets anyone use, copy, modify, merge, publish, distribute, sublicense, and sell copies
+      of the software, provided the copyright notice and permission notice are kept with it.
+    </p>
+    <p>
+      If anything on this page conflicts with the {SITE.license} License, the license controls for
+      the open-source code it covers.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Preview software</h2>
+    <p>
+      {SITE.project} is pre-release software. In version {SITE.version}, scanning and cleaning are
+      simulated and no files are deleted. Features, storage formats, and behavior may change before
+      and after the first public release.
+    </p>
+    <p>
+      The preview is provided <strong>“as is”</strong>, without warranties of any kind, express or
+      implied, including warranties of merchantability, fitness for a particular purpose, and
+      non-infringement. When future versions can remove files, review your selections before
+      confirming a cleanup. You are responsible for keeping backups of anything important.
+    </p>
+  </section>
+
+  <section>
+    <h2>3. Using this website</h2>
+    <p>
+      This site is informational and is provided as-is. Please don't misuse it, attempt to disrupt
+      it, or use it in a way that violates applicable law. Content, links, and availability may
+      change without notice.
+    </p>
+  </section>
+
+  <section>
+    <h2>4. Third-party links</h2>
+    <p>
+      This site links to GitHub for source code, releases, and issue reporting. GitHub is a
+      third-party service governed by its own terms and privacy policy. We are not responsible for
+      content or availability on third-party sites.
+    </p>
+  </section>
+
+  <section>
+    <h2>5. Limitation of liability</h2>
+    <p>
+      To the fullest extent permitted by law, the project maintainers and contributors are not
+      liable for indirect, incidental, special, consequential, or punitive damages arising from
+      your use of this site or the preview software. Nothing in these terms limits rights that
+      cannot be limited under applicable law.
+    </p>
+  </section>
+
+  <section>
+    <h2>6. Changes to these terms</h2>
+    <p>
+      These terms may be updated as the project grows. When they change, the “last updated” date on
+      this page will change with them. Continued use of the site or software after an update means
+      you accept the revised terms.
+    </p>
+  </section>
+
+  <section>
+    <h2>7. Contact</h2>
+    <p>
+      Questions about these terms? Open a public issue through the{' '}
+      <a href="/report/">report page</a> or say hello in the project's{' '}
+      <a href={github.issues} target="_blank" rel="noreferrer">GitHub Issues</a>.
+    </p>
+  </section>
+</ContentLayout>

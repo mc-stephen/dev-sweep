@@ -1,0 +1,313 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppPreview from '../components/AppPreview.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, github } from '../site';
+
+const mockProjects = [
+  { name: 'gpui-experiments', eco: 'RS', color: 'var(--eco-rust)', size: '4.80 GB', checked: true },
+  {
+    name: 'mobile-wallet-app',
+    eco: 'FL',
+    color: 'var(--eco-flutter)',
+    size: '3.20 GB',
+    checked: true,
+  },
+  {
+    name: 'ecommerce-storefront',
+    eco: 'JS',
+    color: 'var(--eco-node)',
+    size: '2.00 GB',
+    checked: false,
+  },
+];
+
+const swatches = ['#E85D3F', '#0EA5E9', '#10B981', '#8B5CF6', '#F59E0B'];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-badge">
+            <span class="dot"></span>
+            Open source · MIT · Desktop preview {SITE.version}
+          </p>
+
+          <h1>Small tools for <span class="accent-ink">clean</span> workspaces.</h1>
+
+          <p class="hero-lead">
+            {SITE.name} makes focused utilities for developers who like a tidy machine. First up:{' '}
+            <strong>{SITE.project}</strong> — a calm desktop cleaner for the build artifacts your
+            projects leave behind.
+          </p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#sweep-box">
+              Explore {SITE.project}
+              <Icon name="arrow-right" size={16} />
+            </a>
+            <a class="btn btn-secondary" href={github.repo} target="_blank" rel="noreferrer">
+              <Icon name="github" size={16} />
+              View source
+            </a>
+          </div>
+
+          <a class="preview-note" href="#status">
+            <span class="pulse-dot"></span>
+            <span><strong>{SITE.version} desktop preview</strong> — interface ready, real engine up next</span>
+            <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
+
+        <div class="preview-wrap">
+          <AppPreview />
+          <div class="preview-caption">
+            <span>{SITE.project} · Home screen</span>
+            <span>Native desktop · 960 × 620</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-strip" aria-label="Project facts">
+        <div class="stack-item">
+          <Icon name="code" size={16} />
+          <span>Rust + GPUI</span>
+        </div>
+        <div class="stack-item">
+          <Icon name="shield" size={16} />
+          <span>MIT licensed</span>
+        </div>
+        <div class="stack-item">
+          <Icon name="lock" size={16} />
+          <span>Local-first settings</span>
+        </div>
+        <div class="stack-item">
+          <Icon name="scan" size={16} />
+          <span>No telemetry</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="sweep-box" class="section">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Meet {SITE.project}</p>
+        <h2>Built to make cleanup feel obvious.</h2>
+        <p class="section-lead">
+          No dashboards full of guesses. {SITE.project} picks a folder, scans for the usual suspects,
+          and lets you decide what goes.
+        </p>
+      </header>
+
+      <div class="feature-grid">
+        <article class="feature-card is-wide">
+          <p class="card-kicker">01 · Review</p>
+          <h3>Everything reclaimable, in one list.</h3>
+          <p class="card-copy">
+            Projects are grouped by folder and ecosystem, with the artifact paths and sizes that
+            matter — so the biggest wins are easy to spot.
+          </p>
+
+          <div class="card-visual mock-list" aria-hidden="true">
+            {
+              mockProjects.map((project) => (
+                <div class="mock-row">
+                  <span class:list={['mock-check', { 'is-checked': project.checked }]}>
+                    <Icon name="check" size={10} strokeWidth={2.6} />
+                  </span>
+                  <span class="mock-name">{project.name}</span>
+                  <span class="mock-eco" style={`--eco: ${project.color}`}>
+                    {project.eco}
+                  </span>
+                  <span class="mock-size">{project.size}</span>
+                </div>
+              ))
+            }
+          </div>
+        </article>
+
+        <article class="feature-card is-narrow">
+          <p class="card-kicker">02 · Scan</p>
+          <h3>A scan that stays out of your way.</h3>
+          <p class="card-copy">
+            Choose a folder once, sweep from a single ring, and land straight on your projects.
+          </p>
+
+          <div class="card-visual">
+            <ol class="steps">
+              <li>
+                <span class="step-num">1</span>
+                <div class="step-text">
+                  <strong>Pick a folder</strong>
+                  <span>Native folder picker, remembered between launches.</span>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div class="step-text">
+                  <strong>Run the scan</strong>
+                  <span>One progress ring covers every project type.</span>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div class="step-text">
+                  <strong>Review &amp; clean</strong>
+                  <span>Select what to sweep, then confirm once.</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="feature-card is-narrow">
+          <p class="card-kicker">03 · Control</p>
+          <h3>You approve every cleanup.</h3>
+          <p class="card-copy">
+            Nothing is swept on a whim. Selections are explicit, the confirmation summarizes impact,
+            and the result comes back clearly.
+          </p>
+
+          <div class="card-visual">
+            <div class="confirm-mock" aria-hidden="true">
+              <div class="confirm-head">
+                <span class="confirm-icon"><Icon name="trash" size={15} /></span>
+                <div>
+                  <strong>Clean selected projects?</strong>
+                  <p>Build artifacts will be removed from your chosen folder.</p>
+                </div>
+              </div>
+              <div class="confirm-pills">
+                <span>4 projects</span>
+                <span>10.89 GB selected</span>
+              </div>
+              <div class="confirm-actions">
+                <span class="mini-btn">Cancel</span>
+                <span class="mini-btn is-primary">Clean selected</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-card is-wide">
+          <p class="card-kicker">04 · Engine</p>
+          <h3>Cleaner-aware, with a safe fallback.</h3>
+          <p class="card-copy">
+            When a project's toolchain is available, {SITE.project} can call its own cleaner. If the
+            SDK isn't on PATH, it can fall back to direct removal — or leave it for manual review.
+          </p>
+
+          <div class="card-visual strategy-list" aria-hidden="true">
+            <div class="strategy-row" style="--strategy-ink: var(--primary-ink); --strategy-soft: var(--primary-soft);">
+              <span class="strategy-icon"><Icon name="terminal" size={15} /></span>
+              <div class="strategy-body">
+                <strong>CLI cleaner</strong>
+                <code>cargo clean --manifest-path …</code>
+              </div>
+              <span class="strategy-tag">Preferred</span>
+            </div>
+            <div class="strategy-row" style="--strategy-ink: var(--warning-ink); --strategy-soft: var(--warning-soft);">
+              <span class="strategy-icon"><Icon name="trash" size={15} /></span>
+              <div class="strategy-body">
+                <strong>Direct removal</strong>
+                <code>node_modules/ · vendor/ · dist/</code>
+              </div>
+              <span class="strategy-tag">Fallback</span>
+            </div>
+            <div class="strategy-row" style="--strategy-ink: var(--info); --strategy-soft: var(--info-soft);">
+              <span class="strategy-icon"><Icon name="sliders" size={15} /></span>
+              <div class="strategy-body">
+                <strong>Your call</strong>
+                <code>Prefer CLI · allow direct · use trash</code>
+              </div>
+              <span class="strategy-tag">Settings</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="personal-strip">
+        <p>
+          <strong>Make it yours.</strong> Dark or light, five accent colors, and local settings saved
+          between launches.
+        </p>
+        <div class="accent-swatches" aria-hidden="true">
+          {
+            swatches.map((color, index) => (
+              <span
+                class:list={['accent-swatch', { 'is-active': index === 0 }]}
+                style={`--swatch: ${color}`}
+              />
+            ))
+          }
+        </div>
+      </div>
+
+      <p class="preview-disclaimer">
+        <Icon name="info" size={15} />
+        <span>
+          <strong>{SITE.project} {SITE.version}</strong> is a UI preview: scanning and cleaning are
+          simulated in this build. The real filesystem engine is the next milestone.
+          <a href="#status">See what's next</a>.
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Status -->
+  <section id="status" class="section">
+    <div class="container">
+      <div class="status-panel">
+        <div class="status-intro">
+          <p class="eyebrow">Build status</p>
+          <h2>Honest progress, no vaporware.</h2>
+          <p>
+            {SITE.project} is being built in small, visible steps. The desktop experience is in
+            place; the filesystem engine is the next milestone.
+          </p>
+          <div class="status-pills">
+            <span class="pill is-primary"><span class="dot"></span>UI preview · {SITE.version}</span>
+            <span class="pill">Engine: mock</span>
+            <span class="pill">License: {SITE.license}</span>
+          </div>
+        </div>
+
+        <div class="status-columns">
+          <div class="status-card">
+            <h3>
+              <span class="status-icon is-done"><Icon name="check" size={12} strokeWidth={2.4} /></span>
+              In the preview
+            </h3>
+            <ul class="check-list">
+              <li>Native desktop shell built with Rust and GPUI</li>
+              <li>Scan home screen with folder picker and progress ring</li>
+              <li>Project list with folder, ecosystem, and search filters</li>
+              <li>Theme, accent, folder memory, and engine toggles saved locally</li>
+              <li>Simulated scan and cleanup flow from start to finish</li>
+            </ul>
+          </div>
+
+          <div class="status-card">
+            <h3>
+              <span class="status-icon is-next"><Icon name="arrow-right" size={12} strokeWidth={2.2} /></span>
+              Up next
+            </h3>
+            <ul class="next-list">
+              <li>Real filesystem scanning and size accounting</li>
+              <li>CLI cleaners with direct-removal fallback</li>
+              <li>SQLite-backed scan history and project metadata</li>
+              <li>Packaging and install instructions</li>
+              <li>First public desktop release</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
